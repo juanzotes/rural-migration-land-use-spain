@@ -1,10 +1,5 @@
 # RurIm Escape
 
-**Geospatial analysis of rural migration and demographic recovery across Spanish municipalities (1996–2025).**
-
-![Population variation map](data/maps/map_2018_2021_population_variation.png)
-*Net population variation by municipality, 2018–2021 — one of the periods analyzed to trace Spain's rural demographic turning point.*
-
 ![Python](https://img.shields.io/badge/python-3.11+-blue.svg) ![R](https://img.shields.io/badge/R-4.6+-276DC3.svg) ![Status](https://img.shields.io/badge/status-active-brightgreen.svg) ![License](https://img.shields.io/badge/license-MIT-lightgrey.svg) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21076780.svg)](https://doi.org/10.5281/zenodo.21076780)
 
 ## The Question
