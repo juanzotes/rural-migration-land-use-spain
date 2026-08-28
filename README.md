@@ -1,242 +1,109 @@
-﻿# RurIm Escape
-**Geospatial analysis of rural migration and land use change in Spain**
+# RurIm Escape
 
-![Python](https://img.shields.io/badge/python-3.11+-blue.svg) ![R](https://img.shields.io/badge/R-4.0+-276DC3.svg) ![Status](https://img.shields.io/badge/status-active-brightgreen.svg)
+**Geospatial analysis of rural migration and demographic recovery across Spanish municipalities (1996–2025).**
 
----
+![Population variation map](data/maps/map_2018_2021_population_variation.png)
+*Net population variation by municipality, 2018–2021 — one of the periods analyzed to trace Spain's rural demographic turning point.*
 
-## 📋 Project Summary
+![Python](https://img.shields.io/badge/python-3.11+-blue.svg) ![R](https://img.shields.io/badge/R-4.6+-276DC3.svg) ![Status](https://img.shields.io/badge/status-active-brightgreen.svg) ![License](https://img.shields.io/badge/license-MIT-lightgrey.svg) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21076780.svg)](https://doi.org/10.5281/zenodo.21076780)
 
-**RurIm Escape** investigates demographic change in Spanish municipalities, with a special focus on rural recovery and recent migration patterns.
+## The Question
 
-The project integrates INE municipal registry data with administrative hierarchies, functional typologies and spatial analysis to:
+Is rural Spain actually depopulating, or are some rural areas quietly recovering — and if so, which ones, and why? Specifically: around what point in time did the decades-long rural exodus start to reverse in accessible rural municipalities, and how do those recovering places differ socioeconomically from rural municipalities that keep losing population?
 
-- download, parse and harmonize the historical INE Padrón Municipal series (1996–2025) via the INE JSON API, resolving code changes, ghost municipality codes and year coverage issues;
-- compute municipality-year demographic attributes including total population, population density and sex ratio using official boundary geometries and area calculations;
-- estimate annual net register variation and derive migration balance from Natural Population Movement (MNP) statistics to identify the demographic turning point around 2018;
-- define symmetric pre/post periods (2010–2017 and 2018–2025), classify rural municipalities into behavioural groups, and compare Rural-Accessible versus Rural-Remote trajectories;
-- detect spatial hotspots and local outliers through Local Moran's I, and characterise socioeconomic structure with SIDAMUN database (MITERD, 2023) variables, PCA, PERMANOVA and logistic regression within the Goerlich rural–urban typology framework.
+## Key Findings
 
----
+- Register-based population change in Spanish municipalities shows a clear demographic turning point around **2018**, splitting the analysis into pre- (2010–2017) and post-turning-point (2018–2025) periods.
+- **Rural-Accessible** municipalities (within commuting range of urban centers) show markedly different post-2018 trajectories than **Rural-Remote** ones — the former increasingly gain population while the latter largely continue to decline.
+- Local Moran's I (LISA) identifies statistically significant spatial clusters and outliers of demographic growth, revealing that recovery is spatially clustered rather than randomly scattered across rural Spain.
+- Socioeconomic characterization (income, labour market, housing, services, physical environment) using the SIDAMUN database shows that recovering ("dynamiser") rural municipalities differ systematically from declining ("reverter") ones on variables beyond simple accessibility, quantified via PCA, PERMANOVA, and logistic regression within the Goerlich rural–urban typology.
 
-## 📁 Current Repository Structure
+## Data Sources
 
-```
-rural-migration-land-use-spain/
-├── data/
-│   ├── agriculture_livestock/
-│   │   ├── derived/
-│   │   ├── processed/
-│   │   └── raw/
-│   ├── demography/
-│   │   ├── derived/
-│   │   │   ├── 02_population_density_1996_2025.csv
-│   │   │   ├── demography_sex_ratio_1996_2025.csv
-│   │   │   ├── nan/
-│   │   │   ├── padron-variations/
-│   │   │   ├── paper1/
-│   │   │   │   ├── discussion_HL_dynamiser.csv
-│   │   │   │   ├── discussion_HL_reverter.csv
-│   │   │   │   ├── discussion_LH.csv
-│   │   │   │   ├── p1b_annual_mig_balance_by_size.csv
-│   │   │   │   ├── p1b_annual_mig_balance_by_typology.csv
-│   │   │   │   ├── p1b_annual_mig_balance_national.csv
-│   │   │   │   ├── p1b_mnp_vegetative_balance_raw.csv
-│   │   │   │   ├── p1_annual_net_change_by_size.csv
-│   │   │   │   ├── p1_annual_net_change_by_typology.csv
-│   │   │   │   ├── p1_annual_net_change_national.csv
-│   │   │   │   ├── p2_admin_agg_ccaa.csv
-│   │   │   │   ├── p2_admin_agg_comarca.csv
-│   │   │   │   ├── p2_admin_agg_prov.csv
-│   │   │   │   ├── p2_periods_AB_combined.csv
-│   │   │   │   ├── p2_period_A_2010_2017.csv
-│   │   │   │   ├── p2_period_B_2018_2025.csv
-│   │   │   │   ├── p3_behavioural_matrix.csv
-│   │   │   │   ├── p3_matrix_summary.csv
-│   │   │   │   ├── p3_top_growing_rural.csv
-│   │   │   │   ├── p4_cluster_summary.csv
-│   │   │   │   ├── p4_dynamisers_classified.csv
-│   │   │   │   ├── p4_reverters_classified.csv
-│   │   │   │   ├── p5a_descriptive_stats.csv
-│   │   │   │   ├── p5a_dunn_results.csv
-│   │   │   │   ├── p5a_kruskal_wallis_results.csv
-│   │   │   │   ├── p5a_lisa_descriptive_stats.csv
-│   │   │   │   ├── p5a_lisa_dunn_results.csv
-│   │   │   │   ├── p5a_lisa_kw_results.csv
-│   │   │   │   ├── p5a_master_dataset.csv
-│   │   │   │   ├── p5a_rural_analysis_dataset.csv
-│   │   │   │   ├── p5a_selected_variables.csv
-│   │   │   │   ├── p5a_spearman_correlations.csv
-│   │   │   │   ├── p5b_lisa_exploratory_metrics.csv
-│   │   │   │   ├── p5b_lisa_model_coefficients.csv
-│   │   │   │   ├── p5b_lisa_model_metrics.csv
-│   │   │   │   ├── p5b_model_coefficients.csv
-│   │   │   │   ├── p5b_model_metrics.csv
-│   │   │   │   ├── p5b_summary_tables.docx
-│   │   │   │   ├── p5b_summary_tables.pdf
-│   │   │   │   ├── p5c_pca_metadata.rds
-│   │   │   │   ├── p5c_pca_scores.csv
-│   │   │   │   ├── p5d_hl_dynamisers_profile.csv
-│   │   │   │   ├── p5d_hl_dynamisers_summary.csv
-│   │   │   │   ├── p5d_hl_vs_nonhl_reverters.csv
-│   │   │   │   ├── p5d_lisa_behavioural_composition.csv
-│   │   │   │   └── p5d_lisa_kruskal_wallis.csv
-│   │   │   └── paper2/
-│   │   ├── processed/
-│   │   │   ├── 01_padron_clean_1996_2025.csv
-│   │   │   ├── demography_sex_ratio_1996_2025.csv
-│   │   │   └── p0_padron_goerlich_1996_2025.csv
-│   │   └── raw/
-│   │       ├── 00_raw_padron_1996_2024.csv
-│   │       ├── diccionario26.xlsx
-│   │       └── mnp/
-│   ├── landuse/
-│   │   ├── derived/
-│   │   ├── processed/
-│   │   └── raw/
-│   ├── maps/
-│   ├── remote_sensing/
-│   │   ├── derived/
-│   │   ├── processed/
-│   │   └── raw/
-│   ├── services/
-│   │   ├── derived/
-│   │   ├── processed/
-│   │   └── raw/
-│   ├── spatial/
-│   │   ├── derived/
-│   │   │   ├── mun_geographic_administrative_hierarchy.csv
-│   │   │   ├── mun_geographic_administrative_hierarchy.gpkg
-│   │   │   ├── territorial_anomalies.csv
-│   │   │   └── territorial_anomalies.gpkg
-│   │   ├── processed/
-│   │   └── raw/
-│   └── typology/
-├── docs/
-│   ├── data_sources.md
-│   └── ine_request_doc-01_2026.md
-├── figures/
-├── notebooks/
-│   ├── paper 1/
-│   │   ├── p0_goerlich_typology_integration.ipynb
-│   │   ├── p1a_rural_population_recovery_analysis.ipynb
-│   │   ├── p1b_estimated_migratory_balance.ipynb
-│   │   ├── p1c_comparison_padron_vs_migratory.ipynb
-│   │   ├── p2_period_analysis.ipynb
-│   │   ├── p3_demographic_characterization.ipynb
-│   │   ├── p4_spatial_hotspots.ipynb
-│   │   ├── p5a_lisa_spatial_outliers.ipynb
-│   │   ├── p5a_socioeconomic_characterization.ipynb
-│   │   ├── p5b_explanatory_modelling.R
-│   │   ├── p5b_forest_plot.R
-│   │   ├── p5b_lisa_exploratory.R
-│   │   ├── p5b_tables.R
-│   │   ├── p5c_pca.R
-│   │   └── p5d_permanova.R
-│   ├── paper 2/
-│   │   └── s0_study_area_definition.ipynb
-│   └── shared/
-│       ├── 000_environment_check.ipynb
-│       ├── 00_geographic_administrative_hierarchy.ipynb
-│       ├── 01_data_cleaning_padron_historico.ipynb
-│       ├── 02_demography_population_density.ipynb
-│       ├── 03_demography_sex_ratio.ipynb
-│       ├── 04_population_variation_analysis.ipynb
-│       ├── covid_mortality_analysis.ipynb
-│       ├── v1_pop_variation_accessibility_buffer_maps.ipynb
-│       └── v2_interactive_density_pop_folium.ipynb
-├── outputs/
-│   └── gis_exercise_maps/
-│       └── summary_statistics.csv
-├── scripts/
-│   └── compute_multi_interval_variation.py
-├── requirements.txt
-├── LICENSE
-└── README.md
-```
+| Dataset | Source | Coverage | Format |
+|---------|--------|----------|--------|
+| Padrón Municipal (population register) | [INE](https://www.ine.es/dynt3/inebase/es/index.htm?padre=517) — JSON API | 8,131 municipalities, 1996–2025 | CSV → harmonized panel |
+| Municipal administrative boundaries | [IGN Centro de Descargas](https://centrodedescargas.cnig.es/CentroDescargas/index.jsp) | 2024 boundaries, EPSG:4258 | Shapefile → GeoPackage |
+| Natural Population Movement (MNP) | INE | National/regional, annual | CSV |
+| SIDAMUN socioeconomic database | MITERD (2023) | Demographic, economic, housing, services, environment variables | CSV |
+| Goerlich rural–urban typology | Goerlich et al. | Municipal classification (Rural-Accessible / Rural-Remote / Intermediate / Urban) | CSV |
 
----
+Full dataset provenance, download instructions, and licensing are documented in [docs/data_sources.md](docs/data_sources.md).
 
-## 📌 Key Data
+## Methods
 
-**Raw sources:**
-- `data/demography/raw/00_raw_padron_1996_2024.csv` — INE Padrón Municipal registry (1996–2024)
-- `data/demography/raw/diccionario26.xlsx` — Code dictionary for Padrón codes
-- `data/demography/raw/mnp/` — Natural Population Movement (MNP) data
+1. **Data acquisition** — Download, parse and harmonize the historical INE Padrón Municipal series (1996–2025) via the INE JSON API, resolving municipality code changes, ghost codes, and inconsistent year coverage.
+2. **Spatial & demographic analysis** — Compute municipality-year attributes (population, density, sex ratio) from official boundary geometries; estimate net register variation and derive migration balance from MNP statistics; define symmetric pre/post periods around the 2018 turning point; detect spatial hotspots and local outliers with Local Moran's I (LISA); characterise socioeconomic structure with PCA, PERMANOVA and logistic regression.
+3. **Visualization** — Static thematic maps and time-series figures (Matplotlib/Seaborn), interactive Folium web maps, and R-generated forest plots and summary tables for the statistical models.
 
-**Processed data:**
-- `data/demography/processed/01_padron_clean_1996_2025.csv` — Harmonized Padrón (1996–2025)
-- `data/demography/processed/p0_padron_goerlich_1996_2025.csv` — Padrón with Goerlich typology classification
-- `data/demography/processed/demography_sex_ratio_1996_2025.csv` — Sex ratio by municipality-year
+**Tools used:** Python (pandas, GeoPandas, Shapely, PyProj, Fiona, Matplotlib, Seaborn, Plotly, Folium, Contextily, OSMnx, Rasterio, SciPy), R (PERMANOVA, PCA, logistic regression, forest plots), Jupyter notebooks.
 
-**Derived indicators:**
-- `data/demography/derived/02_population_density_1996_2025.csv` — Population density (inh/km²)
-- `data/demography/derived/demography_sex_ratio_1996_2025.csv` — Sex ratio statistics
-- `data/demography/derived/paper1/` — Paper 1 derived datasets and analysis tables
-- `data/demography/derived/paper2/` — Paper 2 derived datasets
-- `data/demography/derived/padron-variations/` — Population variation metrics
-- `data/demography/derived/nan/` — Missing data documentation
-
-**Spatial data:**
-- `data/spatial/derived/mun_geographic_administrative_hierarchy.csv` and `.gpkg` — Municipal administrative hierarchy with geometry
-- `data/spatial/derived/territorial_anomalies.csv` and `.gpkg` — Territorial boundary changes and anomalies
-
-**Outputs and maps:**
-- `outputs/gis_exercise_maps/` — Generated map visualizations (PNG) and `summary_statistics.csv`
-- `data/maps/interactive_density_folium.html` — Interactive population density map
-
----
-
-## ✅ Current Status
-
-- **Data preparation:** Complete for demography, spatial, and typology workflows (`notebooks/shared/`)
-- **Paper 1 analyses:** All 5 sections complete with analysis notebooks and R statistical models
-  - Rural recovery, migration balance, demographic characterization, spatial hotspots, socioeconomic analysis
-  - Derived datasets in `data/demography/derived/paper1/`
-  - Maps and figures in `figures/` and `outputs/gis_exercise_maps/`
-- **Paper 2:** Study area definition workflow initialized
-- **Future data domains:** `data/landuse/`, `data/remote_sensing/`, `data/services/`, `data/agriculture_livestock/` structures reserved for planned integrations
-- **Documentation:** `docs/` contains data sources and INE API request documentation
-
----
-
-## 🚀 How to use
+## How to Run
 
 ```bash
+# Clone the repository
+git clone https://github.com/juanzotes/rural-migration-land-use-spain.git
+cd rural-migration-land-use-spain
+
+# Set up Python environment
+python3 -m venv .venv
+source .venv/bin/activate        # or .venv\Scripts\activate on Windows
 pip install -r requirements.txt
+
+# Launch the notebooks
+jupyter lab
 ```
 
 **Recommended workflow:**
 
-1. **Data preparation** (if reprocessing from raw INE data):
-   - Start with `notebooks/shared/000_environment_check.ipynb` to verify your setup
-   - Run `notebooks/shared/00_geographic_administrative_hierarchy.ipynb` to establish spatial reference
-   - Execute `notebooks/shared/01_data_cleaning_padron_historico.ipynb` to harmonize raw Padrón data
-   - Generate indicators with `02_demography_population_density.ipynb`, `03_demography_sex_ratio.ipynb`, and `04_population_variation_analysis.ipynb`
+1. **Data preparation** (if reprocessing from raw INE data) — run in order from `notebooks/shared/`:
+   `000_environment_check.ipynb` → `00_geographic_administrative_hierarchy.ipynb` → `01_data_cleaning_padron_historico.ipynb` → `02_demography_population_density.ipynb` → `03_demography_sex_ratio.ipynb` → `04_population_variation_analysis.ipynb`
+2. **Paper 1 analysis** — from `notebooks/paper 1/`, start with `p0_goerlich_typology_integration.ipynb`, then follow the thematic sequence: `p1a` (rural recovery) → `p1b` (migration balance) → `p1c` (comparison) → `p2` (periods) → `p3` (demographic characterization) → `p4` (spatial hotspots) → `p5a` (LISA & socioeconomic characterization). R scripts `p5b`–`p5d` run the explanatory modelling, PCA and PERMANOVA.
+3. **Paper 2** — study area definition in `notebooks/paper 2/s0_study_area_definition.ipynb` (in progress).
 
-2. **Paper 1 analyses:**
-   - Start with `notebooks/paper 1/p0_goerlich_typology_integration.ipynb` to integrate typology classifications
-   - Follow thematic sections: p1a (rural recovery), p1b (migration balance), p1c (comparison), p2 (periods), p3 (demographics), p4 (hotspots), p5a (local outliers/socioeconomics)
-   - Statistical models in R: `notebooks/paper 1/p5b_explanatory_modelling.R`, `notebooks/paper 1/p5b_forest_plot.R`, `notebooks/paper 1/p5b_lisa_exploratory.R`, `notebooks/paper 1/p5b_tables.R`, `notebooks/paper 1/p5c_pca.R`, `notebooks/paper 1/p5d_permanova.R`
+## Project Structure
 
-3. **Paper 2:**
-   - Review study area definition in `notebooks/paper 2/s0_study_area_definition.ipynb`
+```
+rural-migration-land-use-spain/
+├── data/
+│   ├── demography/         ← Padrón, MNP, sex ratio, Zenodo-ready dataset exports
+│   ├── spatial/             ← administrative hierarchy & boundary geometries (GeoPackage)
+│   ├── typology/            ← Goerlich rural–urban typology
+│   ├── maps/                ← static population-variation maps + interactive Folium map
+│   └── landuse/, remote_sensing/, services/, agriculture_livestock/  ← reserved for future integrations
+├── docs/
+│   ├── data_sources.md      ← full dataset provenance and licensing
+│   └── ine_request_doc-01_2026.md
+├── notebooks/
+│   ├── shared/               ← data cleaning & indicator-building pipeline
+│   ├── paper 1/               ← rural recovery / migration balance / LISA / socioeconomic analysis (Python + R)
+│   └── paper 2/                ← study area definition (in progress)
+├── figures/                  ← manuscript figures, organized by analysis section
+├── outputs/gis_exercise_maps/  ← generated map visualizations & summary statistics
+├── scripts/compute_multi_interval_variation.py
+├── requirements.txt
+└── LICENSE
+```
 
-4. **Outputs:**
-   - Check `figures/` for manuscript figures organized by analysis theme
-   - Review `outputs/gis_exercise_maps/` for map visualizations and summary statistics
+## Current Status
+
+- **Data preparation:** complete for demography, spatial, and typology workflows.
+- **Paper 1:** all five analysis sections complete (rural recovery, migration balance, demographic characterization, spatial hotspots, socioeconomic analysis), with the underlying dataset published on Zenodo (see below).
+- **Paper 2 (upcoming, same repo):** study area definition initialized (`notebooks/paper 2/`). This second paper will link land use change to the demographic trajectories established in Paper 1 — integrating Corine Land Cover (baseline 2018, change detection once CLC 2024 is released) and Sentinel-2 NDVI/NDWI/NDBI indices, using the `data/landuse/` and `data/remote_sensing/` folders already reserved for it.
+- **Also planned:** service-accessibility integration — see [docs/data_sources.md](docs/data_sources.md) for status.
+
+## Dataset & Citation
+
+The demographic and socioeconomic dataset underlying Paper 1 — all 8,132 Spanish municipalities, 1996–2025 — was compiled for open peer review of the Paper 1 manuscript and published in open access on Zenodo:
+
+**Zotes Orcajo, J.** (2026). *Spanish Rural Municipalities Demographic Trajectories and Socioeconomic Characterisation Dataset (1996–2025)* (Version 1.0.0) [Data set]. Zenodo. [https://doi.org/10.5281/zenodo.21076780](https://doi.org/10.5281/zenodo.21076780)
+
+Supervised by Elena Daniela Concepción Cuevas (University of Basel) and Cristina Herrero de Jáuregui (Universidad Complutense de Madrid). Local copies (international and Spanish-locale formats) are in [data/demography/](data/demography/); the export pipeline is `notebooks/paper 1/p5a_clean_exportzenodo.ipynb`.
+
+## What I Learned
+
+Building a 30-year municipal panel from INE's Padrón meant reconciling hundreds of municipality code changes, mergers and "ghost" codes that don't behave consistently across years — a reminder that most of the effort in a longitudinal spatial dataset goes into harmonization, not analysis. Applying Local Moran's I on top of that panel also made clear how much a purely aggregate national trend (rural decline) can hide: the LISA clusters showed the 2018 recovery is real but geographically concentrated, not a uniform nationwide shift.
 
 ---
 
-## 📎 Additional Notes
-
-- **Geospatial files:** `data/spatial/derived/` contains administrative geometries in both CSV (attribute tables) and GeoPackage (vector) formats
-- **Interactive maps:** `data/maps/interactive_density_folium.html` provides web-based exploratory visualizations
-- **Map outputs:** `outputs/gis_exercise_maps/` includes PNG maps for periods 2011–2017, 2018–2021, and 2021–2024 with fixed projections
-- **Paper 1 derived data:** Extensive dataset collection in `data/demography/derived/paper1/` includes:
-  - Behavioral matrices and classifications (dynamisers, reverters, stable)
-  - LISA-based spatial outlier analysis outputs
-  - PCA scores and statistical test results (Kruskal–Wallis, Dunn post-hoc, Spearman correlations)
-  - Logistic regression model coefficients and metrics
-- **Reproducibility:** Use `scripts/compute_multi_interval_variation.py` for multi-period demographic calculations
-- **Statistical models:** R models (`.R` files) handle PERMANOVA, PCA, forest plots, and exploratory LISA analysis
+*Author: Juan Zotes Orcajo. Part of the RurIm Escape project on rural migration and land use change in Spain.*
