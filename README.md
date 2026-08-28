@@ -10,7 +10,7 @@ Is rural Spain actually depopulating as a whole, or does that aggregate narrativ
 
 ## Key Findings
 
-*(from the Paper 1 manuscript, submitted to* Ecology & Society*, under review — see [Dataset & Citation](#dataset--citation) below)*
+*(from the Paper 1 manuscript, currently under peer review — see [Dataset & Citation](#dataset--citation) below)*
 
 - The migration turning point for municipalities under 5,000 inhabitants is independently confirmed at **2018** via estimated migration balance (Padrón minus natural increase). Net population change itself only turns positive from **2020** — a ~2-year lag caused by the structural vegetative deficit of an aged rural population, meaning register-only indicators understate how early the recovery actually started.
 - Post-2018 recovery is **spatially structured, not generalised**: across the 6,717 rural municipalities analysed, 44.9% are in structural decline, 32.6% are "reverters" (declined in 2010–2017, grew in 2018–2025), 18.0% are "dynamisers" (grew in both periods), and 4.6% lost their earlier gains.
@@ -95,7 +95,7 @@ rural-migration-land-use-spain/
 ## Current Status
 
 - **Data preparation:** complete for demography, spatial, and typology workflows.
-- **Paper 1:** *"Beyond the narrative of decline: municipal-scale heterogeneity and socioeconomic drivers of rural demographic dynamics in Spain (2010–2025)"* — analysis complete (all five pipeline steps: spatial framework, demographic dynamics, period-based classification, spatial hotspots, socioeconomic characterisation), manuscript **submitted to *Ecology & Society*, currently under review**, with the underlying dataset published on Zenodo (see below).
+- **Paper 1:** *"Beyond the narrative of decline: municipal-scale heterogeneity and socioeconomic drivers of rural demographic dynamics in Spain (2010–2025)"* — analysis complete (all five pipeline steps: spatial framework, demographic dynamics, period-based classification, spatial hotspots, socioeconomic characterisation), manuscript **submitted and currently under peer review**, with the underlying dataset published on Zenodo (see below).
 - **Paper 2 (upcoming, same repo):** study area definition initialized (`notebooks/paper 2/`). This second paper will link land use change to the demographic trajectories established in Paper 1 — integrating Corine Land Cover (baseline 2018, change detection once CLC 2024 is released) and Sentinel-2 NDVI/NDWI/NDBI indices, using the `data/landuse/` and `data/remote_sensing/` folders already reserved for it.
 - **Also planned:** service-accessibility integration — see [docs/data_sources.md](docs/data_sources.md) for status.
 
