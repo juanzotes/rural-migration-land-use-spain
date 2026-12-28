@@ -20,7 +20,9 @@ def fit(X, y, firth, it=200):
         if firth: r = r + np.einsum("ij,jk,ik->i", X, C, X) * w * (.5 - p)
         s = C @ (X.T @ r); s *= min(1, 3 / max(abs(s).max(), 1e-9)); b = b + s
         if abs(s).max() < 1e-8: break
-    e = X @ b; p = 1 / (1 + np.exp(-e)); se = np.sqrt(np.diag(np.linalg.pinv((X.T * (p * (1 - p))) @ X)))
+    e = X @ b; p = 1 / (1 + np.exp(-e)); w = p * (1 - p); V = np.linalg.pinv((X.T * w) @ X)
+    if firth: V = np.linalg.pinv((X.T * (w * (1 + np.einsum("ij,jk,ik->i", X, V, X) * w))) @ X)  # augmented data, as R logistf
+    se = np.sqrt(np.diag(V))
     ll = (y * e - np.logaddexp(0, e)).sum(); y0 = y.mean(); l0 = (y * np.log(y0) + (1 - y) * np.log(1 - y0)).sum()
     r = pd.Series(p).rank().to_numpy(); n1 = y.sum(); auc = (r[y == 1].sum() - n1 * (n1 + 1) / 2) / (n1 * (len(y) - n1))
     return b[1:], se[1:], 1 - ll / l0, auc
