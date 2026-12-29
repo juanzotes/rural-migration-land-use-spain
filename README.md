@@ -2,7 +2,7 @@
 
 **Beyond the narrative of decline: mapping which rural Spanish municipalities are recovering, and under what conditions.**
 
-![Python](https://img.shields.io/badge/python-3.11+-blue.svg) ![R](https://img.shields.io/badge/R-4.6+-276DC3.svg) ![Status](https://img.shields.io/badge/status-active-brightgreen.svg) ![License](https://img.shields.io/badge/license-MIT-lightgrey.svg) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21076780.svg)](https://doi.org/10.5281/zenodo.21076780)
+![Python](https://img.shields.io/badge/python-3.11+-blue.svg) ![R](https://img.shields.io/badge/R-4.6+-276DC3.svg) ![Status](https://img.shields.io/badge/status-active-brightgreen.svg) ![License](https://img.shields.io/badge/license-MIT-lightgrey.svg) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21076779.svg)](https://doi.org/10.5281/zenodo.21076779)
 
 ## The Question
 
@@ -13,13 +13,13 @@ Is rural Spain actually depopulating as a whole, or does that aggregate narrativ
 *(from the revised Paper 1 manuscripts, December 2026; full tables in [docs/paper1_result_tables.md](docs/paper1_result_tables.md))*
 
 - **2018 marks a gradual return to positive rural migration balances, not a break.** In municipalities under 5,000 inhabitants the estimated balance was negative from 2011 to 2016, close to zero in 2017 (+0.5 thousand) and clearly positive from 2018 (+27.8 thousand). It had also been positive in 1998–2010.
-- **Half of the 6,717 rural municipalities analysed (50.6%) lost population in both periods**; 32.4% are reverters (declined in 2010–2017, grew in 2018–2025), 12.0% dynamisers (grew in both) and 5.0% lost their earlier gains.
+- **Half of the 6,717 rural municipalities analysed (50.6%) lost population in both periods**; 31.1% are reverters (declined in 2010–2017, grew in 2018–2025), 11.2% dynamisers (grew in both) and 4.6% lost their earlier gains. The remaining 2.4% had no change in one of the periods.
 - **Receiving migrants is not enough to grow.** Rural-Accessible municipalities gain population in aggregate (+4.2% in 2018–2025), while Rural-Remote ones still fall (−2.0%) because natural decrease exceeds migration gains.
-- **Isolated recovery is subtle.** Municipalities growing amid declining neighbours (LISA high-low) are proportionally more common in Rural-Remote (3.8%) than in Rural-Accessible (1.9%), but the 184 of them add up to 1.2% of rural growth. Only 20 to 30 survive a correction for multiple testing.
-- **Recovery followed earlier immigration.** 77% of accessible reverters and 64% of remote ones had gained migrants in 1998–2009, against 41% and 37% of the municipalities in structural decline.
-- **Current profiles differ modestly.** Growing municipalities are younger, with larger households and more foreign nationals (PERMANOVA on 15 components: R² = 0.067 overall, 0.083 in Rural-Accessible, 0.028 in Rural-Remote). These variables were measured after 2018 and can be a result of migration, so they are descriptive.
+- **Isolated recovery is subtle.** Municipalities growing amid declining neighbours (LISA high-low) are proportionally more common in Rural-Remote (3.8%) than in Rural-Accessible (1.9%), but the 184 of them add up to 1.2% of rural growth. Only 22 to 31 of them survive a correction for multiple testing.
+- **Recovery followed earlier immigration.** 78% of accessible reverters and 65% of remote ones had gained migrants in 1998–2009, against 41% and 37% of the municipalities in structural decline.
+- **Current profiles differ modestly.** Growing municipalities are younger, with larger households and more foreign nationals (PERMANOVA on 15 components: R² = 0.072 overall, 0.090 in Rural-Accessible, 0.029 in Rural-Remote). These variables were measured after 2018 and can be a result of migration, so they are descriptive. Forest area is not a robust correlate of growth: the association disappears without municipalities that barely changed (±0.5% a year).
 
-> **Correction (28 December 2026).** Earlier versions of notebook `p1b` paired the population change of one year with the natural change of the next, which shifted the migration balance by one year. The notebook, `p1c` and the dataset export are now corrected. Zenodo dataset v1.0.0 still carries the old `Mig_balance` columns; use version 2.0.0 once it is published.
+> **Correction (28 December 2026).** Earlier versions of notebook `p1b` paired the population change of one year with the natural change of the next, which shifted the migration balance by one year. The notebook, `p1c` and the dataset export are now corrected. Version 1.0.0 of the Zenodo dataset still carries the old `Mig_balance` columns: use version 2.0.0.
 
 ## Data Sources
 
@@ -40,7 +40,7 @@ The analysis follows the five-step pipeline of the Paper 1 manuscript:
 0. **Spatial framework** — Integrate the Reig, Goerlich & Cantarino (2016) rural–urban typology for all 8,132 municipalities (Rural-Remote n=2,838; Rural-Accessible n=3,885).
 1. **Demographic dynamics** — Compute annual net population change (Padrón) and estimated migration balance by calendar year (population on 1 January t+1 minus 1 January t, minus natural change in t).
 2. **Period-based analysis** — Cumulative % variation and CAGR for two symmetric 8-year periods, Period A (2010–2017) and Period B (2018–2025), by typology and municipal size class.
-3. **Behavioural group classification** — Assign each rural municipality to one of four mutually exclusive groups (Dynamisers, Reverters, Loses in B, Structural decline) by the sign of cumulative change in each period.
+3. **Behavioural group classification** — Assign each rural municipality to one of four mutually exclusive groups (Dynamisers, Reverters, Loses in B, Structural decline) by the sign of cumulative change in each period. Municipalities with exactly zero change in a period form a separate class (No change).
 4. **Spatial hotspot identification** — Local Moran's I (LISA) on Queen contiguity weights (9,999 permutations, p < 0.05) to classify HH/HL/LH/LL quadrants; connected-component cluster analysis (NetworkX); a peri-urban proximity variable (60 km threshold) to tell growth near cities from isolated growth.
 5. **Socioeconomic characterisation** — Join SIDAMUN (44 variables) to the behavioural groups; PCA (33 variables after a collinearity filter, 15 components, 81.5% of variance) and PERMANOVA (999 permutations, Bonferroni-corrected pairwise comparisons) as the main-text multivariate analysis, with Kruskal–Wallis and Firth-corrected logistic regression as supplementary characterisation, all stratified by Rural-Accessible vs. Rural-Remote.
 
@@ -107,11 +107,11 @@ rural-migration-land-use-spain/
 
 ## Dataset & Citation
 
-The demographic and socioeconomic dataset underlying Paper 1 — all 8,132 Spanish municipalities, 1996–2025 — was published in open access on Zenodo (version 1.0.0; see the correction note above about its migration balance columns):
+The demographic dataset underlying Paper 1 — all 8,132 Spanish municipalities, 1998–2025 — is published in open access on Zenodo. Version 2.0.0 corrects the migration balance, sets municipalities with no change apart, and includes the replication scripts and input data. The DOI below covers all versions and leads to the latest one:
 
-**Zotes Orcajo, J.** (2026). *Spanish Rural Municipalities Demographic Trajectories and Socioeconomic Characterisation Dataset (1996–2025)* (Version 1.0.0) [Data set]. Zenodo. [https://doi.org/10.5281/zenodo.21076780](https://doi.org/10.5281/zenodo.21076780)
+**Zotes Orcajo, J.** (2026). *Spanish Municipalities Demographic Trajectories Dataset (1998–2025)* (Version 2.0.0) [Data set]. Zenodo. [https://doi.org/10.5281/zenodo.21076779](https://doi.org/10.5281/zenodo.21076779)
 
-Supervised by Elena Daniela Concepción Cuevas (University of Basel) and Cristina Herrero de Jáuregui (Universidad Complutense de Madrid). Local copies (international and Spanish-locale formats) are in [data/demography/](data/demography/); the export pipeline is `notebooks/paper 1/p5a_clean_exportzenodo.ipynb`.
+Supervised by Elena Daniela Concepción Cuevas (University of Basel) and Cristina Herrero de Jáuregui (Universidad Complutense de Madrid). The data files are not stored in this repository: download them from Zenodo. `notebooks/paper 1/p5a_clean_exportzenodo.ipynb` is the export pipeline of version 1.0.0.
 
 ## What I Learned
 

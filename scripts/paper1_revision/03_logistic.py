@@ -1,5 +1,6 @@
 """Logistic models M1-M4 (Table A3): each growing group against structural decline.
 Usage: python code/03_logistic.py --data DIR     (same DIR as 02_profiles_pca.py; writes output/logistic.csv)
+logistic_stable.csv repeats the models without municipalities whose mean annual change was within 0.5% in A or B.
 Predictors are standardised within each sample; complete cases on the 44 candidates. M2 and M4 use Firth's penalty.
 """
 import argparse
@@ -30,10 +31,13 @@ def fit(X, y, firth, it=200):
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("--data", required=True); a = a.parse_args()
-    d = pca.load(a.data); d = d[d[pca.ALL44].notna().all(axis=1)]; rows = []
-    for m, (t, g, firth) in MODELS.items():
-        x = d[(d.tipo_goerlich == t) & d.behavioural_group.isin([g, "Structural depopulation"])]; y = (x.behavioural_group == g).to_numpy(float); v = KEPT[m]
-        b, se, r2, auc = fit(((x[v] - x[v].mean()) / x[v].std(ddof=1)).to_numpy(), y, firth); print(m, "n =", len(y), int(y.sum()), "AUC %.2f  McFadden %.2f" % (auc, r2))
-        rows += [(m, pca.META.en[k], np.exp(i), np.exp(i - 1.96 * j), np.exp(i + 1.96 * j)) for k, i, j in zip(v, b, se)]
+    base = pca.load(a.data); base = base[base[pca.ALL44].notna().all(axis=1)]
     out = Path(__file__).resolve().parent.parent / "output"; out.mkdir(exist_ok=True)
-    pd.DataFrame(rows, columns=["model", "variable", "odds_ratio", "ci_low", "ci_high"]).round(3).to_csv(out / "logistic.csv", index=False)
+    for name, d in (("logistic", base), ("logistic_stable", base[~pca.stable(base)])):
+        rows, fits = [], []; print(name)
+        for m, (t, g, firth) in MODELS.items():
+            x = d[(d.tipo_goerlich == t) & d.behavioural_group.isin([g, "Structural depopulation"])]; y = (x.behavioural_group == g).to_numpy(float); v = KEPT[m]
+            b, se, r2, auc = fit(((x[v] - x[v].mean()) / x[v].std(ddof=1)).to_numpy(), y, firth); fits.append((m, len(y), int(y.sum()), auc, r2)); print(*fits[-1])
+            rows += [(m, pca.META.en[k], np.exp(i), np.exp(i - 1.96 * j), np.exp(i + 1.96 * j)) for k, i, j in zip(v, b, se)]
+        pd.DataFrame(rows, columns=["model", "variable", "odds_ratio", "ci_low", "ci_high"]).round(3).to_csv(out / f"{name}.csv", index=False)
+        pd.DataFrame(fits, columns=["model", "n", "growing", "auc", "mcfadden_r2"]).round(4).to_csv(out / f"{name}_fit.csv", index=False)

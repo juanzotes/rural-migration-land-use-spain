@@ -22,8 +22,9 @@ pd.DataFrame(rows, columns=["group", "year", "migration_balance", "natural_chang
 
 # 2. Trajectories: A = 1 Jan 2010 to 1 Jan 2017; B = 1 Jan 2018 to 1 Jan 2025
 a, b = (P[2017] / P[2010] - 1) * 100, (P[2025] / P[2018] - 1) * 100
-g = pd.Series(np.select([(a >= 0) & (b >= 0), (a < 0) & (b >= 0), (a >= 0) & (b < 0), (a < 0) & (b < 0)],
-                        ["Dynamiser", "Reverter", "Loses in B", "Structural decline"], ""), d.index).replace("", np.nan)
+#    Growth is a change above zero and loss a change below zero. Municipalities with no change in A or B are set apart.
+g = pd.Series(np.select([(a > 0) & (b > 0), (a < 0) & (b > 0), (a > 0) & (b < 0), (a < 0) & (b < 0), a.notna() & b.notna()],
+                        ["Dynamiser", "Reverter", "Loses in B", "Structural decline", "No change"], ""), d.index).replace("", np.nan)
 pd.crosstab(d.typology, g, margins=True).to_csv(OUT / "groups_by_typology.csv")
 
 # 3. Components of change by group (% of initial population; municipalities without natural-change data are left out)

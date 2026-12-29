@@ -22,7 +22,7 @@ R = [("Rural", "All", "2010-2016", *offset(u, 2010, 2017)), ("Rural", "All", "20
 for t, g in u.groupby("typology"): R += [(t, "All", "2010-2016", *offset(g, 2010, 2017)), (t, "All", "2018-2024", *offset(g, 2018, 2025))]
 for (t, c), g in k.groupby(["typology", "group"]): R.append((t, c, "2018-2024", *offset(g, 2018, 2025)))
 A = pd.DataFrame(R, columns=["typology", "group", "period", "migration", "natural_change", "added_per_100_lost"]).round(1)
-B = pd.DataFrame([(t, len(g), 100 * (g.neighbours_B < 0).mean(), 100 * (g[g.neighbours_B < 0].change_B >= 0).mean()) for t, g in k.groupby("typology")],
+B = pd.DataFrame([(t, len(g), 100 * (g.neighbours_B < 0).mean(), 100 * (g[g.neighbours_B < 0].change_B > 0).mean()) for t, g in k.groupby("typology")],
                  columns=["typology", "n", "neighbours_decline_pct", "of_those_grew_pct"]).round(1)
 e = k.assign(m=sum(k[f"mig_{y}"] for y in range(1998, 2010))).dropna(subset=["m"])
 C = pd.DataFrame([(t, c, len(g), 100 * (g.m > 0).mean()) for t, z in [("Rural", e), *e.groupby("typology")] for c, g in z.groupby("group") if c in ("Reverter", "Structural decline")],

@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent; OUT = ROOT / "output"; OUT.mkdir(
 d = pd.read_csv(ROOT / "data/municipal_series.csv", dtype={"mun_code": str}).set_index("mun_code")
 P = lambda y: d[f"pop_{y}"]; N = lambda a, b: d[[f"nat_{y}" for y in range(a, b)]].sum(axis=1, min_count=b - a)
 a, b = P(2017) / P(2010) - 1, P(2025) / P(2018) - 1
-x = pd.DataFrame({"typology": d.typology, "province": d.province, "rev": np.where((a < 0) & (b >= 0), 1., np.where((a < 0) & (b < 0), 0., np.nan)),
+x = pd.DataFrame({"typology": d.typology, "province": d.province, "rev": np.where((a < 0) & (b > 0), 1., np.where((a < 0) & (b < 0), 0., np.nan)),
                   "migration_1998_2009": (P(2010) - P(1998) - N(1998, 2010)) / P(1998) / 12 * 1000,
                   "migration_2010_2016": (P(2017) - P(2010) - N(2010, 2017)) / P(2010) / 7 * 1000,
                   "natural_2010_2016": N(2010, 2017) / P(2010) / 7 * 1000,

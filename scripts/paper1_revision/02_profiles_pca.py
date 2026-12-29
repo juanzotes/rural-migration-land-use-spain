@@ -17,6 +17,7 @@ G_ES = dict(zip(GROUPS, ["Dinamizadores", "Reversores", "Pérdida en B", "Decliv
 G_EN = dict(zip(GROUPS, ["Dynamisers", "Reverters", "Loses in B", "Structural decline"]))
 COLORS = dict(zip(GROUPS, ["#d7191c", "#fdae61", "#abd9e9", "#2c7bb6"]))
 RR, RA = "Rural - Remoto", "Rural - Accesible"
+NOCH, STABLE = "No change", 0.5   # sin variación; umbral de estabilidad, % anual (Montalvo et al. 2019)
 SUBSETS = {"Rural": None, "RR": RR, "RA": RA}
 # clave | ES | EN | bloque | año de referencia (cabecera de SIDAMUN), en el orden de las 44 columnas del CSV
 VARS = """women|Mujeres (% población)|Women (% of population)|Demografía|2024
@@ -72,7 +73,21 @@ OUTCOME = [k for k in ALL44[:17] if k != "women"] + ["hhsize", "single"]
 def load(data):
     df = pd.read_csv(Path(data) / "p5a_rural_analysis_dataset.csv", sep=";", encoding="utf-8-sig")
     assert len(df.columns[17:]) == 44
-    return df.rename(columns=dict(zip(df.columns[17:], ALL44)))
+    df = df.rename(columns=dict(zip(df.columns[17:], ALL44)))
+    # crece: cambio > 0; pierde: cambio < 0; sin cambio en A o en B: grupo aparte, fuera de las comparaciones
+    a, b = df.var_acum_pct_A, df.var_acum_pct_B
+    df["behavioural_group"] = np.select([(a > 0) & (b > 0), (a < 0) & (b > 0), (a > 0) & (b < 0), (a < 0) & (b < 0)], GROUPS, NOCH)
+    return df
+
+
+def annual(x):
+    """Tasa media anual (%) equivalente a un cambio acumulado (%) en siete años."""
+    return ((1 + x / 100) ** (1 / 7) - 1) * 100
+
+
+def stable(d, t=STABLE):
+    """Cambio medio anual de hasta ±t % en A o en B."""
+    return (annual(d.var_acum_pct_A).abs() <= t) | (annual(d.var_acum_pct_B).abs() <= t)
 
 
 def filter_collinear(d, keys=ALL44, thr=RHO_MAX):
@@ -173,7 +188,9 @@ def betadisper(X, g, nperm=NPERM):
 
 
 def mask(d, t):
-    return np.ones(len(d), bool) if t is None else (d.tipo_goerlich == t).to_numpy()
+    """Municipios comparados: con grupo de trayectoria (sin los que no varían) y, si se pide, de una categoría."""
+    m = d.behavioural_group.isin(GROUPS).to_numpy()
+    return m if t is None else m & (d.tipo_goerlich == t).to_numpy()
 
 
 def psup(x, g, a, b):
@@ -218,14 +235,13 @@ def analyse(d, out):
 
 
 def robustness(d, v33, out):
-    stable = (d.var_acum_pct_A.abs() <= 2.5) | (d.var_acum_pct_B.abs() <= 2.5)
     greedy = [k for k in ALL44 if k in v33 or k in ("w65", "depend")]
     cases = [("Base: 33 variables", d, v33, None), ("44 variables, sin filtro", d, ALL44, None),
              ("Umbral 0,80", d, filter_collinear(d, thr=.80)[0], None), ("Umbral 0,90", d, filter_collinear(d, thr=.90)[0], None),
              ("35 variables (conserva mujeres 65+ y dependencia)", d, greedy, None),
              ("31 variables (sin mujeres y hombres de 30-64)", d, [k for k in v33 if k not in ("w30_64", "m30_64")], None),
              ("Sin variables resultado de la migración", d, [k for k in v33 if k not in OUTCOME], None),
-             ("Sin municipios en ±2,5 %", d[~stable], v33, None), ("Sin municipios de <100 hab.", d[d.Pop_ref >= 100], v33, None),
+             ("Sin municipios estables (±0,5 % anual)", d[~stable(d)], v33, None), ("Sin municipios de <100 hab.", d[d.Pop_ref >= 100], v33, None),
              ("Solo municipios con dato completo", d[d[v33].notna().all(axis=1)], v33, None),
              ("3 componentes", d, v33, 3), ("Kaiser (autovalor > 1)", d, v33, "kaiser"), ("33 componentes", d, v33, 33)]
     rows = []
@@ -297,7 +313,7 @@ def figures(d, S, U, w, gpkg, dirs):
         f, ax = plt.subplots(figsize=(16 * cm, 12.6 * cm))
         f.subplots_adjust(left=.085, right=.985, top=.985, bottom=.185)
         o = np.random.default_rng(SEED).permutation(len(d))
-        ax.scatter(S[o, 0], S[o, 1], s=3.5, c=[COLORS[q] for q in g[o]], alpha=.38, lw=0, rasterized=True)
+        ax.scatter(S[o, 0], S[o, 1], s=3.5, c=[COLORS.get(q, "#9a9a9a") for q in g[o]], alpha=.38, lw=0, rasterized=True)
         ax.axhline(0, c="#999999", lw=.5); ax.axvline(0, c="#999999", lw=.5)
         sc = 15.0
         for key, (tes, ten, (dx, dy), ha) in ARROWS.items():
