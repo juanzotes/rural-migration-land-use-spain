@@ -330,8 +330,8 @@ def figures(d, S, U, w, gpkg, dirs):
             ax.set_title(f"{tt} (n = {f'{m.sum():,}'.replace(',', '.' if es else ',')})", loc="left", fontsize=9.5, fontweight="bold")
             ax.set(ylim=(0, .272), xlim=(-9, 9))
             ax.yaxis.set_major_formatter(num); ax.xaxis.set_major_formatter(num)
-        axs[1].set_xlabel("Puntuación en CP1 (valores altos: más envejecido, menos servicios)" if es
-                          else "PC1 score (high values: older, fewer services)")
+        axs[1].set_xlabel("Puntuación en CP1 (valores altos: más envejecido y pequeño)" if es
+                          else "PC1 score (high values: older and smaller)")
         f.supylabel("Densidad" if es else "Density", fontsize=9.5, x=.005)
         f.legend(handles=diamonds, loc="lower center", ncol=4, frameon=False, fontsize=9.5, handletextpad=.3)
         save(f, "fig09_densidad_PC1.png")

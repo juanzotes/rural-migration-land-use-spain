@@ -25,6 +25,8 @@ CODE (code/)
 02_profiles_pca.py        Collinearity filter, PCA, PERMANOVA, dispersion, robustness; Figures 8-11 (comments in Spanish).
 03_logistic.py            Logistic models of Table A3.
 04_conditions_before_2018.py   Table 9 and its models. Runs with the data included.
+05_text_figures.py        Other figures quoted in the text (Offset column of Table 4, isolated growth, earlier migration). Runs with
+                          the data included, after script 01.
 
 NOTE ON LISA
 Local significance comes from random permutations. Municipalities close to p = 0.05 can change class with the seed or the

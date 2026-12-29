@@ -1,4 +1,4 @@
-"""Conditions before 2018: reverters vs structural decline (Table 9 of the English paper; section 3.5 of the Spanish one).
+"""Conditions before 2018: reverters vs structural decline (Table 9 of the English paper; section 3.4.4 of the Spanish one).
 Usage: python code/04_conditions_before_2018.py      (uses data/municipal_series.csv; writes output/)
 Rates are annual means per thousand initial inhabitants. P = probability that a reverter exceeds a declining municipality.
 Sex ratio needs population by sex: add columns men_2017 and women_2017 (included in the data file).
