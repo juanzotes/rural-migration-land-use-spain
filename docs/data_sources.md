@@ -10,7 +10,7 @@ Comprehensive listing of all datasets used or planned for the RurIm Escape proje
 **Status:** ✅ Integrated  
 **Source:** Instituto Nacional de Estadística (INE)  
 **URL:** https://www.ine.es/dynt3/inebase/es/index.htm?padre=517  
-**Coverage:** 1996–2024 (excluding 1997)  
+**Coverage:** 1996–2026 (excluding 1997); 2026 is used only for the 2025 migration balance  
 **Variables:**
 - Total population
 - Population by sex (Male/Female)
@@ -22,7 +22,7 @@ Comprehensive listing of all datasets used or planned for the RurIm Escape proje
 **Download Instructions:**
 1. Visit INE website
 2. Navigate to: Demografía y población → Cifras de población → Padrón municipal
-3. Select: Serie histórica 1996-2024
+3. Select: Serie histórica 1996-2026
 4. Download as CSV with all municipalities
 
 ---

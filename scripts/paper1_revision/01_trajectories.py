@@ -12,12 +12,12 @@ from esda.moran import Moran, Moran_Local
 
 ROOT = Path(__file__).resolve().parent.parent; OUT = ROOT / "output"; OUT.mkdir(exist_ok=True)
 d = pd.read_csv(ROOT / "data/municipal_series.csv", dtype={"mun_code": str}).set_index("mun_code")
-P = pd.DataFrame({y: d[f"pop_{y}"] for y in range(1998, 2026)}); N = pd.DataFrame({y: d[f"nat_{y}"] for y in range(1998, 2025)})
+P = pd.DataFrame({y: d[f"pop_{y}"] for y in range(1998, 2027)}); N = pd.DataFrame({y: d[f"nat_{y}"] for y in range(1998, 2026)})
 RR, RA = "Rural-Remote", "Rural-Accessible"; rural = d.typology.isin([RR, RA])
 
 # 1. Annual balances
 sets = {"<5,000 inhabitants (2020)": P[2020] < 5000, RR: d.typology == RR, RA: d.typology == RA}
-rows = [(n, t, (P[t + 1] - P[t] - N[t])[s].sum(), N[t][s].sum()) for n, s in sets.items() for t in range(1998, 2025)]
+rows = [(n, t, (P[t + 1] - P[t] - N[t])[s].sum(), N[t][s].sum()) for n, s in sets.items() for t in range(1998, 2026)]
 pd.DataFrame(rows, columns=["group", "year", "migration_balance", "natural_change"]).to_csv(OUT / "annual_balances.csv", index=False)
 
 # 2. Trajectories: A = 1 Jan 2010 to 1 Jan 2017; B = 1 Jan 2018 to 1 Jan 2025

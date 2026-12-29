@@ -10,8 +10,8 @@ Growth is a change above zero and loss a change below zero. Municipalities with 
 Stable municipalities (robustness checks): mean annual change within 0.5% in either period.
 
 DATA (not stored in Git: the files are in the Zenodo record of the project; put them in data/ next to code/)
-municipal_series.csv      8,132 municipalities: population at 1 January 1998-2025 (INE, Municipal Register), natural
-                          change by calendar year 1998-2024 (INE, Natural Population Movement) and typology
+municipal_series.csv      8,132 municipalities: population at 1 January 1998-2026 (INE, Municipal Register), natural
+                          change by calendar year 1998-2025 (INE, Natural Population Movement, table 82140) and typology
                           (Reig, Goerlich and Cantarino 2016, doi:10.5281/zenodo.11110545).
                           men_2017, women_2017: population by sex at 1 January 2017.
                           Empty cells: municipality not yet created, or no record.
