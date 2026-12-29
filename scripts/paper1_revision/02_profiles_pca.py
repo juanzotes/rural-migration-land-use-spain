@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Profiles: collinearity filter (|Spearman rho| > 0.85), PCA, PERMANOVA, dispersion, robustness and figures.
 Usage: python code/02_profiles_pca.py --data DIR --gpkg MUNICIPALITIES.gpkg --out output [--fig-en DIR]
-DIR must contain p5a_rural_analysis_dataset.csv (SIDAMUN, not redistributed: see readme.txt).
+DIR must contain p5a_rural_analysis_dataset.csv (written by 08_add_sidamun.py).
 Comments and output labels are in Spanish. Requires numpy, pandas; geopandas, scipy, matplotlib, pyproj for figures.
 """
 import argparse

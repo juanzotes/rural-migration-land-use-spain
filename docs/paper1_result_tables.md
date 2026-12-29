@@ -122,33 +122,33 @@ Logistic models (odds ratio per standard deviation; `cv_auc`, ten-fold cross-val
 
 ## 5. Current profile: logistic models (odds ratio per standard deviation, 95% CI)
 
-M1 Reverters and M2 Dynamisers in Rural-Remote; M3 and M4, the same in Rural-Accessible. Reference: structural decline. M2 and M4 use Firth's correction. n.r., not retained.
+M1 Reverters and M2 Dynamisers in Rural-Remote; M3 and M4, the same in Rural-Accessible. Reference: structural decline. M2 and M4 use Firth's correction. n.r., not retained. In M1, mean age and women aged 65+ are strongly correlated (r = 0.86) and share the association with age: together, likelihood-ratio chi2(2) = 35.4, p < 0.001.
 
 | variable | M1 | M2 | M3 | M4 |
 |---|---|---|---|---|
-| Bank branches (number) | 0.82 (0.69-0.97) | 0.46 (0.31-0.67) | 0.87 (0.76-0.99) | 0.62 (0.51-0.76) |
-| Foreign nationals (% of population) | 2.04 (1.74-2.38) | 1.48 (1.18-1.85) | 2.30 (1.99-2.66) | 1.65 (1.38-1.98) |
+| Bank branches (number) | 0.83 (0.70-0.99) | 0.46 (0.31-0.67) | 0.87 (0.76-0.99) | 0.62 (0.51-0.76) |
+| Foreign nationals (% of population) | 2.05 (1.75-2.39) | 1.48 (1.18-1.85) | 2.30 (1.99-2.66) | 1.65 (1.38-1.98) |
 | Forest area (% of municipality) | n.r. | 1.58 (1.15-2.19) | n.r. | 1.22 (0.97-1.52) |
-| Mean age (years) | 0.57 (0.39-0.84) | 0.17 (0.10-0.28) | 0.17 (0.13-0.23) | 0.02 (0.01-0.03) |
+| Mean age (years) | 0.77 (0.49-1.21) | 0.17 (0.10-0.28) | 0.17 (0.13-0.23) | 0.02 (0.01-0.03) |
 | Mean contributory pension (€) | n.r. | n.r. | n.r. | 0.84 (0.62-1.14) |
-| Mean household size (persons) | 3.79 (2.79-5.16) | 1.53 (1.06-2.19) | 2.05 (1.71-2.45) | 2.90 (2.24-3.75) |
-| Mean net income per household (€) | 1.29 (1.08-1.55) | n.r. | n.r. | n.r. |
+| Mean household size (persons) | 3.96 (2.90-5.40) | 1.53 (1.06-2.19) | 2.05 (1.71-2.45) | 2.90 (2.24-3.75) |
+| Mean net income per household (€) | 1.27 (1.06-1.52) | n.r. | n.r. | n.r. |
 | Mean net income per person (€) | n.r. | 1.93 (1.47-2.55) | 1.55 (1.37-1.76) | 2.66 (1.92-3.67) |
-| Municipal area (km²) | 0.80 (0.67-0.95) | 0.74 (0.47-1.17) | 0.86 (0.76-0.97) | n.r. |
-| Non-primary dwellings (% of family dwellings) | 1.23 (1.03-1.46) | n.r. | 2.10 (1.80-2.46) | n.r. |
+| Municipal area (km²) | 0.79 (0.66-0.95) | 0.74 (0.47-1.17) | 0.86 (0.76-0.97) | n.r. |
+| Non-primary dwellings (% of family dwellings) | 1.20 (1.01-1.43) | n.r. | 2.10 (1.80-2.46) | n.r. |
 | Permanent contracts (% of contracts) | n.r. | n.r. | 0.89 (0.80-1.00) | n.r. |
 | Population aged 15-29 (%) | n.r. | n.r. | 0.60 (0.50-0.71) | 0.27 (0.19-0.39) |
 | Pre-primary schools, 2nd cycle (number) | n.r. | n.r. | 0.90 (0.78-1.03) | n.r. |
 | Primary care clinics (number) | n.r. | 1.40 (1.08-1.80) | n.r. | n.r. |
-| Protected area (% of municipality) | 1.26 (1.10-1.45) | n.r. | n.r. | n.r. |
-| Single-person households (%) | 3.52 (2.72-4.57) | n.r. | n.r. | n.r. |
-| Travel time to nearest municipality ≥20,000 inhab. (min) | 0.83 (0.72-0.96) | n.r. | 0.77 (0.69-0.88) | 0.68 (0.52-0.88) |
-| Travel time to nearest municipality ≥5,000 inhab. (min) | 0.80 (0.68-0.94) | 0.61 (0.43-0.86) | n.r. | 0.69 (0.50-0.95) |
-| Unemployment rate (%) | 1.14 (0.96-1.35) | 1.24 (0.88-1.75) | 1.38 (1.22-1.56) | 1.75 (1.37-2.24) |
-| Vehicles per 100 inhabitants | 0.73 (0.52-1.02) | n.r. | n.r. | n.r. |
-| Women aged 0-14 (% of population) | 1.25 (1.00-1.56) | n.r. | n.r. | n.r. |
+| Protected area (% of municipality) | 1.26 (1.09-1.44) | n.r. | n.r. | n.r. |
+| Single-person households (%) | 3.53 (2.74-4.57) | n.r. | n.r. | n.r. |
+| Travel time to nearest municipality ≥20,000 inhab. (min) | 0.84 (0.72-0.96) | n.r. | 0.77 (0.69-0.88) | 0.68 (0.52-0.88) |
+| Travel time to nearest municipality ≥5,000 inhab. (min) | 0.79 (0.67-0.94) | 0.61 (0.43-0.86) | n.r. | 0.69 (0.50-0.95) |
+| Unemployment rate (%) | 1.14 (0.96-1.36) | 1.24 (0.88-1.75) | 1.38 (1.22-1.56) | 1.75 (1.37-2.24) |
+| Vehicles per 100 inhabitants | 0.71 (0.49-1.03) | n.r. | n.r. | n.r. |
+| Women aged 0-14 (% of population) | 1.33 (1.05-1.68) | n.r. | n.r. | n.r. |
 | Women aged 30-64 (% of population) | n.r. | 1.19 (0.79-1.79) | 0.78 (0.67-0.90) | n.r. |
-| Women aged 65+ (% of population) | 0.85 (0.66-1.11) | n.r. | n.r. | n.r. |
+| Women aged 65+ (% of population) | 0.68 (0.49-0.93) | n.r. | n.r. | n.r. |
 | Municipalities (growing) | 1728 (544) | 1281 (97) | 2405 (1108) | 1896 (599) |
 | AUC | 0.87 | 0.93 | 0.88 | 0.98 |
 
@@ -156,31 +156,31 @@ M1 Reverters and M2 Dynamisers in Rural-Remote; M3 and M4, the same in Rural-Acc
 
 | variable | M1 | M2 | M3 | M4 |
 |---|---|---|---|---|
-| Bank branches (number) | 0.80 (0.63-1.01) | 0.44 (0.24-0.80) | 0.81 (0.66-0.99) | 0.55 (0.36-0.84) |
-| Foreign nationals (% of population) | 1.95 (1.56-2.44) | 1.46 (1.09-1.95) | 2.85 (2.31-3.50) | 1.52 (1.16-2.00) |
+| Bank branches (number) | 0.82 (0.65-1.04) | 0.44 (0.24-0.80) | 0.81 (0.66-0.99) | 0.55 (0.36-0.84) |
+| Foreign nationals (% of population) | 1.96 (1.57-2.45) | 1.46 (1.09-1.95) | 2.85 (2.31-3.50) | 1.52 (1.16-2.00) |
 | Forest area (% of municipality) | n.r. | 1.18 (0.74-1.88) | n.r. | 1.03 (0.69-1.54) |
-| Mean age (years) | 0.50 (0.30-0.83) | 0.18 (0.09-0.36) | 0.10 (0.07-0.15) | 0.01 (0.00-0.03) |
+| Mean age (years) | 0.73 (0.40-1.35) | 0.18 (0.09-0.36) | 0.10 (0.07-0.15) | 0.01 (0.00-0.03) |
 | Mean contributory pension (€) | n.r. | n.r. | n.r. | 0.94 (0.55-1.60) |
-| Mean household size (persons) | 5.50 (3.62-8.37) | 1.35 (0.85-2.13) | 2.71 (2.11-3.47) | 4.81 (2.92-7.91) |
-| Mean net income per household (€) | 1.55 (1.22-1.98) | n.r. | n.r. | n.r. |
+| Mean household size (persons) | 6.06 (3.95-9.32) | 1.35 (0.85-2.13) | 2.71 (2.11-3.47) | 4.81 (2.92-7.91) |
+| Mean net income per household (€) | 1.51 (1.18-1.93) | n.r. | n.r. | n.r. |
 | Mean net income per person (€) | n.r. | 2.17 (1.45-3.25) | 1.68 (1.40-2.01) | 3.09 (1.83-5.20) |
-| Municipal area (km²) | 0.58 (0.43-0.79) | 0.68 (0.34-1.35) | 0.81 (0.67-0.99) | n.r. |
-| Non-primary dwellings (% of family dwellings) | 1.21 (0.95-1.53) | n.r. | 2.41 (1.96-2.97) | n.r. |
+| Municipal area (km²) | 0.57 (0.42-0.78) | 0.68 (0.34-1.35) | 0.81 (0.67-0.99) | n.r. |
+| Non-primary dwellings (% of family dwellings) | 1.17 (0.92-1.49) | n.r. | 2.41 (1.96-2.97) | n.r. |
 | Permanent contracts (% of contracts) | n.r. | n.r. | 0.86 (0.73-1.02) | n.r. |
 | Population aged 15-29 (%) | n.r. | n.r. | 0.56 (0.43-0.72) | 0.27 (0.15-0.47) |
 | Pre-primary schools, 2nd cycle (number) | n.r. | n.r. | 0.81 (0.65-1.01) | n.r. |
 | Primary care clinics (number) | n.r. | 1.40 (0.92-2.14) | n.r. | n.r. |
-| Protected area (% of municipality) | 1.37 (1.14-1.66) | n.r. | n.r. | n.r. |
-| Single-person households (%) | 4.61 (3.27-6.50) | n.r. | n.r. | n.r. |
-| Travel time to nearest municipality ≥20,000 inhab. (min) | 0.73 (0.60-0.89) | n.r. | 0.76 (0.63-0.90) | 0.47 (0.27-0.79) |
+| Protected area (% of municipality) | 1.36 (1.13-1.64) | n.r. | n.r. | n.r. |
+| Single-person households (%) | 4.77 (3.39-6.70) | n.r. | n.r. | n.r. |
+| Travel time to nearest municipality ≥20,000 inhab. (min) | 0.74 (0.61-0.90) | n.r. | 0.76 (0.63-0.90) | 0.47 (0.27-0.79) |
 | Travel time to nearest municipality ≥5,000 inhab. (min) | 0.80 (0.63-1.01) | 0.66 (0.40-1.09) | n.r. | 0.74 (0.40-1.39) |
 | Unemployment rate (%) | 1.19 (0.94-1.52) | 1.48 (0.91-2.40) | 1.55 (1.29-1.85) | 2.42 (1.56-3.77) |
-| Vehicles per 100 inhabitants | 0.73 (0.55-0.97) | n.r. | n.r. | n.r. |
-| Women aged 0-14 (% of population) | 1.37 (1.02-1.84) | n.r. | n.r. | n.r. |
+| Vehicles per 100 inhabitants | 0.73 (0.54-0.98) | n.r. | n.r. | n.r. |
+| Women aged 0-14 (% of population) | 1.49 (1.10-2.03) | n.r. | n.r. | n.r. |
 | Women aged 30-64 (% of population) | n.r. | 1.51 (0.84-2.71) | 0.61 (0.49-0.75) | n.r. |
-| Women aged 65+ (% of population) | 0.72 (0.50-1.03) | n.r. | n.r. | n.r. |
+| Women aged 65+ (% of population) | 0.54 (0.35-0.83) | n.r. | n.r. | n.r. |
 | Municipalities (growing) | 1236 (340) | 940 (44) | 1511 (605) | 1241 (335) |
-| AUC | 0.92 | 0.93 | 0.93 | 0.99 |
+| AUC | 0.93 | 0.93 | 0.93 | 0.99 |
 
 ## 6. PCA (33 variables after removing pairs with |Spearman rho| > 0.85): loadings and communality
 
@@ -227,7 +227,7 @@ Municipalities with no change are excluded.
 | ambito | n | R2 | F | p | omega2 | disp_F | disp_p | disp_eta2 |
 |---|---|---|---|---|---|---|---|---|
 | Rural | 6555 | 0.0717 | 168.5835 | 0.001 | 0.0712 | 13.6819 | 0.001 | 0.0062 |
-| RR | 2763 | 0.0287 | 27.1485 | 0.001 | 0.0276 | 6.7264 | 0.004 | 0.0073 |
+| RR | 2763 | 0.0287 | 27.1485 | 0.001 | 0.0276 | 6.7264 | 0.002 | 0.0073 |
 | RA | 3792 | 0.0897 | 124.4591 | 0.001 | 0.089 | 7.3359 | 0.001 | 0.0058 |
 
 ## 8. Robustness of the classification (rural municipalities, %)

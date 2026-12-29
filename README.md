@@ -19,7 +19,7 @@ Is rural Spain actually depopulating as a whole, or does that aggregate narrativ
 - **Recovery followed earlier immigration.** 78% of accessible reverters and 65% of remote ones had gained migrants in 1998–2009, against 41% and 37% of the municipalities in structural decline.
 - **Current profiles differ modestly.** Growing municipalities are younger, with larger households and more foreign nationals (PERMANOVA on 15 components: R² = 0.072 overall, 0.090 in Rural-Accessible, 0.029 in Rural-Remote). These variables were measured after 2018 and can be a result of migration, so they are descriptive. Forest area is not a robust correlate of growth: the association disappears without municipalities that barely changed (±0.5% a year).
 
-> **Correction (28 December 2026).** Earlier versions of notebook `p1b` paired the population change of one year with the natural change of the next, which shifted the migration balance by one year. The notebook, `p1c` and the dataset export are now corrected. Version 1.0.0 of the Zenodo dataset still carries the old `Mig_balance` columns: use version 2.0.0.
+> **Correction (28 December 2026).** Earlier versions of notebook `p1b` paired the population change of one year with the natural change of the next, which shifted the migration balance by one year. The notebook, `p1c` and the dataset export are now corrected. Version 1.0.0 of the Zenodo dataset still carries the old `Mig_balance` columns: use version 2.0.0. **29 December 2026:** the population aged 65 and over computed in `p5a` left out people aged 90 and over; this is corrected in the dataset and in the revised logistic models.
 
 ## Data Sources
 
@@ -107,11 +107,11 @@ rural-migration-land-use-spain/
 
 ## Dataset & Citation
 
-The demographic dataset underlying Paper 1 — all 8,132 Spanish municipalities, 1998–2025 — is published in open access on Zenodo. Version 2.0.0 corrects the migration balance, sets municipalities with no change apart, and includes the replication scripts and input data. The DOI below covers all versions and leads to the latest one:
+The dataset underlying Paper 1 — demographic series and trajectories, 1998–2025, joined with the SIDAMUN socioeconomic and environmental variables for all 8,132 Spanish municipalities — is published in open access on Zenodo. Version 2.0.0 corrects the migration balance and the population aged 65 and over, sets municipalities with no change apart, recovers the SIDAMUN text variables, and includes the replication scripts and input data. The DOI below covers all versions and leads to the latest one:
 
-**Zotes Orcajo, J.** (2026). *Spanish Municipalities Demographic Trajectories Dataset (1998–2025)* (Version 2.0.0) [Data set]. Zenodo. [https://doi.org/10.5281/zenodo.21076779](https://doi.org/10.5281/zenodo.21076779)
+**Zotes Orcajo, J.** (2026). *Spanish Municipalities Demographic Trajectories and Socioeconomic Characterisation Dataset (1998–2025)* (Version 2.0.0) [Data set]. Zenodo. [https://doi.org/10.5281/zenodo.21076779](https://doi.org/10.5281/zenodo.21076779)
 
-Supervised by Elena Daniela Concepción Cuevas (University of Basel) and Cristina Herrero de Jáuregui (Universidad Complutense de Madrid). The data files are not stored in this repository: download them from Zenodo. `notebooks/paper 1/p5a_clean_exportzenodo.ipynb` is the export pipeline of version 1.0.0.
+Supervised by Elena Daniela Concepción Cuevas (University of Basel) and Cristina Herrero de Jáuregui (Universidad Complutense de Madrid). The data files are not stored in this repository: download them from Zenodo. `notebooks/paper 1/p5a_clean_exportzenodo.ipynb` is the export pipeline of version 1.0.0; the SIDAMUN block of version 2.0.0 is written by `scripts/paper1_revision/08_add_sidamun.py`. The SIDAMUN variables were supplied by the Secretaría General para el Reto Demográfico (MITERD) on request.
 
 ## What I Learned
 
